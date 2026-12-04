@@ -2,6 +2,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.metrics import accuracy_score
 from sklearn.datasets import load_iris
+import joblib
+import json
 
 iris = load_iris()
 
@@ -34,3 +36,17 @@ print("학습 입력:", X_train.shape)
 print("평가 입력:", X_test.shape)
 print("학습 정답:", y_train.shape)
 print("평가 정답:", y_test.shape)
+
+joblib.dump(model, "iris_model.pkl")
+metadata = {
+    "model_version": "v1",
+    "model_file": "iris_model.pkl",
+    "dataset": "iris",
+    "model_type": "DecisionTreeClassifier",
+    "random_state": 42,
+    "train_samples": len(X_train),
+    "test_samples": len(X_test),
+    "accuracy": accuracy
+}
+with open("model_metadata.json", "w", encoding="utf-8") as file:
+    json.dump(metadata, file, indent=2)
